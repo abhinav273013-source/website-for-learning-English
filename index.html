@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpeakUp - Learn English Together</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7ff;
+  color: #172554;
+}
+
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #4f46e5;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+nav a {
+  text-decoration: none;
+  color: #334155;
+  margin-left: 20px;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 75px 8%;
+  text-align: center;
+  background: linear-gradient(120deg,#4f46e5,#818cf8);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #facc15;
+  color: #172554;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.container {
+  padding: 45px 8%;
+}
+
+.section-title {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #e2e8f0;
+}
+
+.card h3 {
+  margin: 12px 0;
+}
+
+.card p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.card button {
+  margin-top: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+#messages {
+  background: white;
+  min-height: 100px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.message {
+  background: #eef2ff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  background: #172554;
+  color: white;
+  padding: 25px;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav a {
+    margin: 5px;
+    font-size: 13px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SpeakUp 📚</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#lessons">Lessons</a>
+    <a href="#materials">Materials</a>
+    <a href="#community">Community</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Learn English With Confidence!</h1>
+  <p>Learn English, practice speaking and connect with learners.</p>
+  <a href="#lessons" class="btn">Start Learning</a>
+</section>
+
+<section class="container" id="lessons">
+  <h2 class="section-title">📖 Learn English</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Basic English</h3>
+      <p>Learn daily-use English words and sentences.</p>
+      <button class="btn" onclick="lesson('Basic English')">Start Lesson</button>
+    </div>
+
+    <div class="card">
+      <h3>English Grammar</h3>
+      <p>Learn tenses, nouns, verbs and sentence formation.</p>
+      <button class="btn" onclick="lesson('English Grammar')">Start Lesson</button>
+    </div>
+
+    <div class="card">
+      <h3>Speaking Practice</h3>
+      <p>Practice introductions and everyday conversations.</p>
+      <button class="btn" onclick="lesson('Speaking Practice')">Start Lesson</button>
+    </div>
+
+    <div class="card">
+      <h3>Vocabulary</h3>
+      <p>Improve your vocabulary with useful English words.</p>
+      <button class="btn" onclick="lesson('Vocabulary')">Start Lesson</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="materials">
+  <h2 class="section-title">📚 Study Materials</h2>
+
+  <input
+    type="text"
+    id="search"
+    placeholder="Search study materials..."
+    oninput="searchMaterials()"
+  >
+
+  <div class="cards" id="materialList"></div>
+</section>
+
+<section class="container" id="community">
+  <h2 class="section-title">💬 Student Community</h2>
+
+  <div class="card">
+    <h3>English Discussion Board</h3>
+    <p>Write a message in English and practice writing.</p>
+
+    <input id="studentName"
+      placeholder="Enter your display name">
+
+    <textarea id="messageInput"
+      placeholder="Write your English message..."
+      rows="3"></textarea>
+
+    <button class="btn" onclick="sendMessage()">
+      Post Message
+    </button>
+
+    <div id="messages">
+      <p>Welcome! Start a conversation.</p>
+    </div>
+
+    <p style="color:#64748b;font-size:12px">
+      Demo discussion board: messages are stored only
+      in this browser. They are not shared with other students.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <h3>SpeakUp – Learn English Together</h3>
+  <p>Practice Every Day. Speak Confidently.</p>
+  <p>© 2026 SpeakUp. All rights reserved.</p>
+</footer>
+
+<script>
+
+// English lessons
+function lesson(name) {
+  alert("Welcome to " + name + "!");
+}
+
+// Study materials
+const materials = [
+  {
+    title: "Basic English PDF",
+    category: "Beginner",
+    description: "Basic English words and sentences.",
+    link: "#"
+  },
+  {
+    title: "English Grammar Notes",
+    category: "Grammar",
+    description: "Learn English grammar step by step.",
+    link: "#"
+  },
+  {
+    title: "Daily Use Sentences",
+    category: "Speaking",
+    description: "Useful sentences for daily conversations.",
+    link: "#"
+  },
+  {
+    title: "Vocabulary Practice",
+    category: "Vocabulary",
+    description: "Improve your English vocabulary.",
+    link: "#"
+  }
+];
+
+function displayMaterials(items) {
+  const list = document.getElementById("materialList");
+  list.innerHTML = "";
+
+  items.forEach(item => {
+    list.innerHTML += `
+      <div class="card">
+        <h3>${item.title}</h3>
+        <p>${item.category}</p>
+        <p>${item.description}</p>
+        <a href="${item.link}" class="btn">Open Material</a>
+      </div>
+    `;
+  });
+}
+
+function searchMaterials() {
+  const query = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const filtered = materials.filter(item =>
+    (item.title + item.category + item.description)
+    .toLowerCase().includes(query)
+  );
+
+  displayMaterials(filtered);
+}
+
+displayMaterials(materials);
+
+// Local demo discussion board
+function sendMessage() {
+  const name = document.getElementById("studentName")
+    .value.trim();
+
+  const message = document.getElementById("messageInput")
+    .value.trim();
+
+  if (!name || !message) {
+    alert("Please enter your name and message.");
+    return;
+  }
+
+  if (message.length > 500 || name.length > 30) {
+    alert("Your name or message is too long.");
+    return;
+  }
+
+  const messages = JSON.parse(
+    localStorage.getItem("speakup_messages") || "[]"
+  );
+
+  messages.push({
+    name: name,
+    message: message
+  });
+
+  localStorage.setItem(
+    "speakup_messages",
+    JSON.stringify(messages)
+  );
+
+  document.getElementById("messageInput").value = "";
+  showMessages();
+}
+
+function showMessages() {
+  const messages = JSON.parse(
+    localStorage.getItem("speakup_messages") || "[]"
+  );
+
+  const box = document.getElementById("messages");
+  box.innerHTML = "";
+
+  messages.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "message";
+
+    const heading = document.createElement("strong");
+    heading.textContent = item.name;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item.message;
+
+    div.append(heading, paragraph);
+    box.appendChild(div);
+  });
+}
+
+showMessages();
+
+</script>
+
+</body>
+</html>
